@@ -1,0 +1,58 @@
+*{
+    padding:0;
+    margin:0;
+    box-sizing: border-box;
+}
+body{
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #000;
+}
+
+.moon{
+    position:relative;
+    height:100px;
+    width:100px;
+    background: #000;
+    border-radius: 50%;
+    animation:moon-bg 5s linear 0.2s infinite alternate;
+}
+@keyframes moon-bg {
+    0%,20%{
+        background: #000;
+    }
+    50%{
+        background: #fff;
+    }
+    80%,100%{
+        background: #000;
+    }
+}
+/* To add moon glow */
+.moon::after{
+    content:'';
+    position:absolute;
+    background: #fff;
+    height: 100px;
+    width:100px;
+    display:block;
+    border-radius:50%;
+    z-index:-1;
+    animation:moon-light 5s linear 0.2s infinite alternate;
+}
+@keyframes moon-light {
+    0%{
+        transform:translateX(25px) scale(0.9);
+        box-shadow: none;
+    }
+    50%{
+        transform:translate(0px,0px) scale(1.02);
+        box-shadow: 0 0 40px #fff , 0 0 80px 2px #fff;
+    }
+    100%{
+        transform: translateX(-25px) scale(0.9);
+        box-shadow: none;
+    }
+}
